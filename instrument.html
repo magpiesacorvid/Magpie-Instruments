@@ -14,13 +14,14 @@
 <hr>
 <div id="page"></div>
 <hr>
-<footer class="small"><b>Copyright</b><br>All photographs on this website were taken by me. They are licensed for free use with credit, and may not be used for profit.</footer>
+<footer class="small"><b>Copyright</b><br>All photographs of instruments on this website were taken by me. They are licensed for free use with credit, and may not be used for profit. </footer>
 <script src="instruments.js"></script>
 <script>
 const id=new URLSearchParams(location.search).get("id");
 const it=instruments.find(x=>x.id===id);
 const page=document.getElementById("page");
 const mk=(tag,text,cls)=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e};
+const puffins=["images/puffin1.jpg","images/puffin2.jpg","images/puffin3.jpg"];
 if(!it){
   page.append(mk("h2","Instrument not found"));
 }else{
@@ -30,10 +31,16 @@ if(!it){
   back.textContent="\u00ab More from "+(countryNames[first]||"this country");
   page.append(back,mk("h2",it.name));
   const ph=document.createElement("div");ph.className="photo empty";
-  const img=new Image();img.alt=it.name;img.src="images/"+it.id+".jpg";
-  img.onload=()=>ph.classList.remove("empty");img.onerror=()=>img.remove();
+  const img=new Image();img.alt=it.name;
+  img.src="images/"+it.id+".jpg";
+  img.onload=()=>ph.classList.remove("empty");
+  img.onerror=()=>{
+    const idx=Math.abs(it.id.split("").reduce((a,c)=>a+c.charCodeAt(0),0))%puffins.length;
+    img.src=puffins[idx];
+    img.alt="Puffin placeholder (no photo of "+it.name+" yet)";
+    ph.classList.remove("empty");
+  };
   ph.append(img);page.append(ph);
-  // where it's from (links to country pages)
   page.append(mk("h3","Where It's From"));
   const w=document.createElement("div");w.className="box";
   w.append(document.createTextNode(it.region+". "));

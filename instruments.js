@@ -1,6 +1,3 @@
-// ===== INSTRUMENT DATA =====
-// One block per instrument. See README.md for how to edit or add one.
-// Leave a field as "" to show an empty box on the page.
 const instruments = [
   {id:"MA-001", name:"12-TET Çifteli", countries:["AL", "XK"], region:"Albania and Kosovo",
    description:"", tuning:"", hs:"321.321-5", acquired:"", recordings:"", notes:""},
@@ -175,7 +172,7 @@ const instruments = [
    description:"", tuning:"", hs:"314.122-6", acquired:"", recordings:"", notes:""}
 ];
 
-// Country codes -> display names (used for the map and country pages)
+
 const countryNames = {
  "AL": "Albania",
  "XK": "Kosovo",

@@ -16,7 +16,7 @@
 <h2 id="title"></h2>
 <div id="rows"></div>
 <hr>
-<footer class="small"><b>Copyright</b><br>All photographs on this website were taken by me. They are licensed for free use with credit, and may not be used for profit.</footer>
+<footer class="small"><b>Copyright</b><br>All photographs of instruments on this website were taken by me. They are licensed for free use with credit, and may not be used for profit. </footer>
 <script src="instruments.js"></script>
 <script>
 const c=new URLSearchParams(location.search).get("c")||"";
@@ -24,13 +24,16 @@ const found=instruments.filter(x=>x.countries.includes(c));
 const name=countryNames[c]||"Country not found";
 document.title=name+" - Magpie's Instrument Archive";
 document.getElementById("title").textContent=name;
+const puffins=["images/puffin1.jpg","images/puffin2.jpg","images/puffin3.jpg"];
 const rows=document.getElementById("rows");
-found.forEach(it=>{
+found.forEach((it,i)=>{
   const url="instrument.html?id="+encodeURIComponent(it.id);
   const row=document.createElement("div");row.className="row";
   const th=document.createElement("a");th.href=url;th.className="thumb empty";
-  const img=new Image();img.alt=it.name;img.src="images/"+it.id+".jpg";
-  img.onload=()=>th.classList.remove("empty");img.onerror=()=>img.remove();
+  const img=new Image();img.alt=it.name+" (or placeholder puffin)";
+  img.src="images/"+it.id+".jpg";
+  img.onload=()=>th.classList.remove("empty");
+  img.onerror=()=>{img.src=puffins[i%puffins.length];img.alt="Puffin placeholder (no photo of "+it.name+" yet)";th.classList.remove("empty");};
   th.append(img);
   const txt=document.createElement("div");
   const h=document.createElement("h3");const a=document.createElement("a");a.href=url;a.textContent=it.name;h.append(a);

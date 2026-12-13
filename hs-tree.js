@@ -1,11 +1,4 @@
 
-// ===== HORNBOSTEL-SACHS TREE =====
-// Each category is [code, "name", [children...]].
-// An instrument sits in the deepest category its HS code starts with.
-//
-// Note: Playing-method suffixes such as -4, -5, -6 and -71
-// are not separate structural branches in this tree.
-
 const hsTree = [
  ["1","Idiophones (the instrument itself vibrates)",[
   ["11","Struck idiophones",[

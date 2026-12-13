@@ -206,7 +206,7 @@
 <circle id="JO-dot" class="dot" cx="1085.6" cy="263.6" r="7"><title>Jordan</title></circle>
 <circle id="PR-dot" class="dot" cx="567.8" cy="328.9" r="7"><title>Puerto Rico</title></circle>
 </svg>
-<p class="small" id="map-legend">Map colour shows the number of individual instruments owned: pale red = fewer, dark red = more. Each instrument is counted once, under its primary country of development.</p>
+<p class="small" id="map-legend">The deeper the red, the higher the quantity of instruments from that country.</p>
 
 <h3>Countries</h3>
 <ul id="country-list"></ul>
@@ -226,7 +226,7 @@
 </ul>
 
 <hr>
-<footer class="small"><b>Copyright</b><br>All photographs on this website were taken by me. They are licensed for free use with credit, and may not be used for profit.</footer>
+<footer class="small"><b>Copyright</b><br>All photographs of instruments on this website were taken by me. They are licensed for free use with credit, and may not be used for profit.</footer>
 
 <script src="instruments.js"></script>
 <script>
@@ -234,8 +234,6 @@ const allIso=[...new Set(instruments.flatMap(x=>x.countries))];
 document.getElementById("entry-count").textContent=instruments.length;
 document.getElementById("country-count").textContent=allIso.length;
 
-// Count instruments, assigning each one to its primary historical country.
-// When no explicit mapCountry is supplied, the first country in the record is used.
 const physicalCounts={};
 instruments.forEach(item=>{
   const country=item.mapCountry || item.countries[0];
@@ -250,7 +248,6 @@ function redForCount(count){
   return `rgb(${rgb.join(",")})`;
 }
 
-// Make countries clickable and shade them by instrument count.
 allIso.forEach(c=>{
   const count=physicalCounts[c]||0;
   const path=document.getElementById(c);
@@ -269,7 +266,6 @@ allIso.forEach(c=>{
   if(dot) dot.setAttribute("title",(countryNames[c]||c)+" — "+count+" instrument"+(count===1?"":"s"));
 });
 
-// Country list still shows the catalogue's country associations.
 const cl=document.getElementById("country-list");
 allIso.map(c=>[c,countryNames[c]||c,instruments.filter(x=>x.countries.includes(c)).length]).sort((a,b)=>b[2]-a[2]||a[1].localeCompare(b[1])).forEach(([c,n,count])=>{
   const li=document.createElement("li");const a=document.createElement("a");
