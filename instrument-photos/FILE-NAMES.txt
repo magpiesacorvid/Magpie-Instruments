@@ -1,0 +1,85 @@
+Put instrument photos in this folder.
+
+Name them with the word below plus a number from 1 to 12, for example
+  12tetcifteli1.jpg, 12tetcifteli2.jpg
+Number 1 is the main photo. Gaps are fine. Use .jpg, .jpeg, .png or .webp.
+
+MA-001  12-TET Çifteli:  12tetcifteli1 - 12tetcifteli12
+MA-002  Three-string Çifteli:  threestringcifteli1 - threestringcifteli12
+MA-003  Traditional-scale Çifteli:  traditionalscalecifteli1 - traditionalscalecifteli12
+MA-004  Large Çifteli (Saz/Sharki):  largeciftelisazsharki1 - largeciftelisazsharki12
+MA-005  Prim Kosovar Tamburitza:  primkosovartamburitza1 - primkosovartamburitza12
+MA-006  Lahute:  lahute1 - lahute12
+MA-007  Bisernica (3-course):  bisernica3course1 - bisernica3course12
+MA-008  Dangubica (folk variant):  dangubicafolkvariant1 - dangubicafolkvariant12
+MA-009  Dangubica (Farkas System):  dangubicafarkassystem1 - dangubicafarkassystem12
+MA-010  Gadulka:  gadulka1 - gadulka12
+MA-011  Panduri:  panduri1 - panduri12
+MA-012  Trichordo Bouzouki:  trichordobouzouki1 - trichordobouzouki12
+MA-013  Tetrachordo Bouzouki:  tetrachordobouzouki1 - tetrachordobouzouki12
+MA-014  Tzouras:  tzouras1 - tzouras12
+MA-015  Baglamas:  baglamas1 - baglamas12
+MA-016  Cretan Lyra:  cretanlyra1 - cretanlyra12
+MA-017  Kemence:  kemence1 - kemence12
+MA-018  Saz:  saz1 - saz12
+MA-019  Cura:  cura1 - cura12
+MA-020  Mini Dede Saz:  minidedesaz1 - minidedesaz12
+MA-021  Lavta:  lavta1 - lavta12
+MA-022  Kurdish Tanbur:  kurdishtanbur1 - kurdishtanbur12
+MA-023  Oud:  oud1 - oud12
+MA-024  Setar:  setar1 - setar12
+MA-025  Persian Santoor:  persiansantoor1 - persiansantoor12
+MA-026  Dombyra:  dombyra1 - dombyra12
+MA-079  Komuz:  komuz1 - komuz12
+MA-027  Uyghur Rawap:  uyghurrawap1 - uyghurrawap12
+MA-028  Khim:  khim1 - khim12
+MA-080  Khaen:  khaen1 - khaen12
+MA-029  Taishogoto:  taishogoto1 - taishogoto12
+MA-030  Sitar:  sitar1 - sitar12
+MA-031  Esraj:  esraj1 - esraj12
+MA-033  Nepali Sarangi:  nepalisarangi1 - nepalisarangi12
+MA-034  Ravanhatha:  ravanhatha1 - ravanhatha12
+MA-035  Kantele:  kantele1 - kantele12
+MA-036  Talharpa:  talharpa1 - talharpa12
+MA-037  Épinette des Vosges:  epinettedesvosges1 - epinettedesvosges12
+MA-038  Balalaika:  balalaika1 - balalaika12
+MA-039  Prima Domra:  primadomra1 - primadomra12
+MA-040  Bass Domra:  bassdomra1 - bassdomra12
+MA-041  Waldzither:  waldzither1 - waldzither12
+MA-042  Bass Citera:  basscitera1 - basscitera12
+MA-043  Tenor Citera:  tenorcitera1 - tenorcitera12
+MA-044  Musima Chord Zither:  musimachordzither1 - musimachordzither12
+MA-045  10-course Renaissance Lute:  10courserenaissancelute1 - 10courserenaissancelute12
+MA-046  Laud (Spanish Laúd):  laudspanishlaud1 - laudspanishlaud12
+MA-081  Bandurria:  bandurria1 - bandurria12
+MA-047  Mandolin:  mandolin1 - mandolin12
+MA-048  Pocket Mandolin:  pocketmandolin1 - pocketmandolin12
+MA-049  Octave Mandolin:  octavemandolin1 - octavemandolin12
+MA-051  Cello:  cello1 - cello12
+MA-052  Acoustic Guitar:  acousticguitar1 - acousticguitar12
+MA-053  Piano Accordion:  pianoaccordion1 - pianoaccordion12
+MA-054  B-System Chromatic Button Accordion:  bsystemchromaticbuttonaccordion1 - bsystemchromaticbuttonaccordion12
+MA-055  Bowed Psaltery:  bowedpsaltery1 - bowedpsaltery12
+MA-056  Puerto Rican Cuatro:  puertoricancuatro1 - puertoricancuatro12
+MA-057  Jarana:  jarana1 - jarana12
+MA-058  Appalachian Dulcimer:  appalachiandulcimer1 - appalachiandulcimer12
+MA-059  Strumstick:  strumstick1 - strumstick12
+MA-060  Ukelin:  ukelin1 - ukelin12
+MA-061  Colombian Tiple:  colombiantiple1 - colombiantiple12
+MA-062  Zulu Squeezebox:  zulusqueezebox1 - zulusqueezebox12
+MA-063  Canarian Timple:  canariantimple1 - canariantimple12
+MA-064  Đàn bầu:  danbau1 - danbau12
+MA-065  Ney:  ney1 - ney12
+MA-066  Zurna:  zurna1 - zurna12
+MA-067  Hohner Clarina 12:  hohnerclarina121 - hohnerclarina1212
+MA-068  Melodica:  melodica1 - melodica12
+MA-069  Steel Tongue Drum:  steeltonguedrum1 - steeltonguedrum12
+MA-070  Tin Whistle:  tinwhistle1 - tinwhistle12
+MA-071  Kazoo:  kazoo1 - kazoo12
+MA-072  Jaw Harp:  jawharp1 - jawharp12
+MA-073  Harmonica:  harmonica1 - harmonica12
+MA-074  Recorder:  recorder1 - recorder12
+MA-075  Pan Flute:  panflute1 - panflute12
+MA-076  Casio Musical Calculator:  casiomusicalcalculator1 - casiomusicalcalculator12
+MA-077  Bontempi Chord Organ:  bontempichordorgan1 - bontempichordorgan12
+MA-078  Concert Zither:  concertzither1 - concertzither12
