@@ -231,7 +231,7 @@
 
   <footer>
     <p>Photographs of the instruments are mine. Free to use with credit, not for profit.</p>
-    <p style="margin-top:0.6em"><img src="images/puffin1.jpg" alt="" style="width:70px;border-radius:3px;opacity:0.85;vertical-align:middle;margin-right:0.6em">hi! magpie, Dec. 2026</p>
+    <p style="margin-top:0.6em"><img src="images/puffin1.jpg" alt="" style="width:70px;border-radius:3px;opacity:0.85;vertical-align:middle;margin-right:0.6em"> A few puffins for company. Photos from USFWS &amp; Wikimedia (public domain / CC).</p>
   </footer>
 </div>
 
@@ -243,8 +243,9 @@ document.getElementById("country-count").textContent=allIso.length;
 
 const physicalCounts={};
 instruments.forEach(item=>{
-  const country=item.mapCountry || item.countries[0];
-  if(country) physicalCounts[country]=(physicalCounts[country]||0)+(Number(item.quantity)||1);
+  new Set(item.countries).forEach(country=>{
+    physicalCounts[country]=(physicalCounts[country]||0)+(Number(item.quantity)||1);
+  });
 });
 const maxPhysicalCount=Math.max(1,...Object.values(physicalCounts));
 function redForCount(count){
