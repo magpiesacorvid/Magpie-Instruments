@@ -234,3 +234,40 @@ footer p { margin: 0.3em 0; }
 #tree li { margin: 0.2em 0; }
 #tree li.inst { list-style: disc; margin-left: 1em; }
 #unclassified { columns: 2; }
+
+/* random picture banners (see borders.js) */
+:root { --banner: clamp(32px, 9vw, 130px); }
+
+body {
+  position: relative;
+  min-height: 100vh;
+  padding: 0 var(--banner);
+}
+
+.banner {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--banner);
+  overflow: hidden;
+}
+.banner-left { left: 0; }
+.banner-right { right: 0; }
+
+.banner > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto 1 / 1; /* square space held until the picture loads */
+}
+
+@media print {
+  .banner { display: none; }
+  body { padding: 0; }
+}
