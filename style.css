@@ -1,39 +1,236 @@
-body{font-family:Georgia,"Times New Roman",serif;font-size:17px;font-weight:400;max-width:920px;margin:0 auto;padding:18px 20px 40px;background:#f7f3eb;color:#2c2c2c;line-height:1.6}
-a{color:#8b1a1a;text-decoration:none}
-a:hover{color:#c0392b;text-decoration:underline}
-h1{margin:0 0 4px;font-family:Lato,Georgia,serif;font-size:1.9em;font-weight:700;color:#1a1a1a}
-h2{font-family:Lato,Georgia,serif;font-size:1.35em;margin-top:1.4em;color:#222}
-h3{font-family:Lato,Georgia,serif;font-size:1.1em;margin:1em 0 0.3em}
-.tagline{font-family:Lato,sans-serif;font-weight:700;font-size:0.95em;color:#555;margin-bottom:8px}
-.small{font-size:0.85em;color:#555}
-nav{margin:12px 0 8px;font-family:Lato,sans-serif;font-size:0.95em}
-nav a{margin:0 2px}
-hr{border:none;border-top:1px solid #d4cbb8;margin:18px 0}
-#world-map{display:block;width:100%;height:auto;border:1px solid #c9bda8;background:#e8f0f5;border-radius:4px;user-select:none;-webkit-user-select:none}
-#world-map .sea{fill:#d4e4ef}
-#world-map .country{fill:#e8e4dc;stroke:#b0a890;stroke-width:.6;outline:none}
-#world-map .country.active{fill:#c44;stroke:#7a0000;stroke-width:1.1;cursor:pointer}
-#world-map .country.active:hover,#world-map .dot:hover{fill:#9a2020}
-#world-map .dot{display:none;fill:#c44;stroke:#7a0000;stroke-width:2;cursor:pointer}
-#world-map .dot.on{display:inline}
-#world-map *{outline:none;-webkit-tap-highlight-color:transparent}
-#world-map a:focus,#world-map path:focus,#world-map circle:focus{outline:none}
-#country-list{columns:3;list-style:none;padding:0;font-family:Lato,sans-serif}
-.catalogue-list{columns:2;font-family:Lato,sans-serif}
-.row{display:flex;gap:18px;align-items:flex-start;margin:0 0 32px 0;min-height:150px}
-.thumb{display:block;flex:0 0 200px;width:200px;height:150px;border:1px solid #a89880;background:#ebe4d8;overflow:hidden;border-radius:3px}
-.thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.thumb.empty{border-style:solid;border-color:#b0a080}
-.row h3{margin:0 0 6px 0}
-.row p{margin:0;color:#444}
-.photo{width:100%;max-width:520px;height:390px;border:1px solid #a89880;background:#ebe4d8;margin-bottom:14px;overflow:hidden;border-radius:3px}
-.photo.empty{border-style:solid}
-.photo img{width:100%;height:100%;object-fit:contain;display:block}
-.box{border:1px solid #c9bda8;min-height:52px;padding:8px 10px;margin:0 0 14px 0;white-space:pre-wrap;background:#fffdf8;border-radius:2px}
-footer{margin-top:36px;padding-top:12px;border-top:1px solid #d4cbb8;font-family:Lato,sans-serif}
-@media(max-width:640px){#country-list,.catalogue-list{columns:1}.row{flex-direction:column}.thumb{width:100%;flex-basis:auto}}
-#tree ul{list-style:none;margin:4px 0;padding-left:22px;border-left:1px solid #c9bda8}
-#tree>ul{border-left:none;padding-left:0}
-#tree li{margin:3px 0}
-#tree li.inst{list-style:disc;margin-left:18px}
-#unclassified{columns:2}
+* { box-sizing: border-box; }
+
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px;
+  line-height: 1.55;
+  color: #2a2a2a;
+  background: #f4efe6;
+  margin: 0;
+  padding: 0;
+}
+
+.page {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 28px 22px 60px;
+}
+
+header {
+  margin-bottom: 1.6em;
+}
+
+h1 {
+  font-family: Lato, Georgia, serif;
+  font-size: 1.85em;
+  font-weight: 700;
+  margin: 0 0 0.15em;
+  color: #1c1c1c;
+  letter-spacing: -0.01em;
+}
+
+.tagline {
+  font-family: Lato, sans-serif;
+  font-size: 0.92em;
+  color: #666;
+  margin: 0 0 0.8em;
+}
+
+nav {
+  font-family: Lato, sans-serif;
+  font-size: 0.9em;
+  margin: 0.6em 0 0;
+}
+
+nav a {
+  color: #7a1f1f;
+  text-decoration: none;
+  margin-right: 0.15em;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+a {
+  color: #7a1f1f;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #a32a2a;
+  text-decoration: underline;
+}
+
+h2 {
+  font-family: Lato, Georgia, serif;
+  font-size: 1.3em;
+  margin: 1.5em 0 0.5em;
+  color: #222;
+}
+
+h3 {
+  font-family: Lato, Georgia, serif;
+  font-size: 1.05em;
+  margin: 1.1em 0 0.25em;
+  color: #333;
+}
+
+.back {
+  font-size: 0.92em;
+  margin: 0.5em 0 1.2em;
+}
+
+/* map */
+#world-map {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #e4edf4;
+  border-radius: 6px;
+  margin: 0.6em 0 1.2em;
+}
+
+#world-map .sea { fill: #d0e0ec; }
+#world-map .country {
+  fill: #e6e0d4;
+  stroke: #b8ad96;
+  stroke-width: 0.55;
+}
+#world-map .country.active {
+  fill: #c43c3c;
+  stroke: #6e1010;
+  stroke-width: 1;
+  cursor: pointer;
+}
+#world-map .country.active:hover,
+#world-map .dot:hover {
+  fill: #9a2222;
+}
+#world-map .dot {
+  display: none;
+  fill: #c43c3c;
+  stroke: #6e1010;
+  stroke-width: 1.8;
+  cursor: pointer;
+}
+#world-map .dot.on { display: inline; }
+
+#country-list {
+  columns: 3;
+  list-style: none;
+  padding: 0;
+  font-family: Lato, sans-serif;
+  font-size: 0.95em;
+}
+
+.catalogue-list {
+  columns: 2;
+  font-family: Lato, sans-serif;
+}
+
+/* instrument rows – less rigid */
+.row {
+  display: flex;
+  gap: 1.4em;
+  align-items: flex-start;
+  margin: 0 0 2em;
+}
+
+.thumb {
+  flex: 0 0 180px;
+  width: 180px;
+  height: 135px;
+  background: #ebe4d6;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.thumb.empty {
+  /* just a quiet empty space, no dashed border */
+  background: #ebe4d6;
+}
+
+.row h3 { margin: 0 0 0.3em; }
+.row p { margin: 0; color: #444; font-size: 0.95em; }
+
+.photo {
+  max-width: 480px;
+  height: 360px;
+  background: #ebe4d6;
+  margin: 0.6em 0 1.2em;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.photo.empty {
+  /* quiet empty, no border treatment */
+}
+
+.box {
+  background: #faf6ef;
+  padding: 0.55em 0.75em;
+  margin: 0 0 0.9em;
+  border-radius: 3px;
+  min-height: 2.4em;
+  white-space: pre-wrap;
+}
+
+footer {
+  margin-top: 3em;
+  padding-top: 1em;
+  border-top: 1px solid #d8d0c0;
+  font-family: Lato, sans-serif;
+  font-size: 0.82em;
+  color: #666;
+}
+
+footer p { margin: 0.3em 0; }
+
+/* small decorative puffin – used sparingly */
+.deco {
+  float: right;
+  width: 110px;
+  margin: 0 0 0.8em 1.2em;
+  border-radius: 4px;
+  opacity: 0.92;
+}
+
+.deco img {
+  width: 100%;
+  display: block;
+  border-radius: 4px;
+}
+
+@media (max-width: 640px) {
+  .page { padding: 18px 14px 40px; }
+  #country-list, .catalogue-list { columns: 1; }
+  .row { flex-direction: column; gap: 0.6em; }
+  .thumb { width: 100%; flex-basis: auto; height: 160px; }
+  .deco { float: none; width: 90px; margin: 0 0 1em; }
+}
+
+#tree ul {
+  list-style: none;
+  margin: 4px 0;
+  padding-left: 1.3em;
+  border-left: 1px solid #d0c8b8;
+}
+#tree > ul { border-left: none; padding-left: 0; }
+#tree li { margin: 0.2em 0; }
+#tree li.inst { list-style: disc; margin-left: 1em; }
+#unclassified { columns: 2; }

@@ -8,37 +8,53 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<h1>Magpie's Instrument Archive</h1>
-<div class="tagline">Instruments I own and where they come from</div>
-<nav><a href="index.html">Home</a> | <a href="index.html#map-section">World Map</a> | <a href="catalogue.html">Catalogue</a> | <a href="tree.html">Construction Tree</a> | <a href="index.html#contact">Contact</a></nav>
-<hr>
-<p><a href="index.html#map-section">&laquo; Back to the map</a></p>
-<h2 id="title"></h2>
-<div id="rows"></div>
-<hr>
-<footer class="small"><b>Copyright</b><br>All photographs of instruments on this website were taken by me. They are licensed for free use with credit, and may not be used for profit. </footer>
+<div class="page">
+  <header>
+    <h1>Magpie's Instrument Archive</h1>
+    <p class="tagline">Instruments I own and where they come from</p>
+    <nav><a href="index.html">Home</a> · <a href="index.html#map-section">World Map</a> · <a href="catalogue.html">Catalogue</a> · <a href="tree.html">Construction Tree</a> · <a href="index.html#contact">Contact</a></nav>
+  </header>
+
+  <p class="back"><a href="index.html#map-section">« Back to the map</a></p>
+  <h2 id="title"></h2>
+  <div id="rows"></div>
+
+  <footer>
+    <p>Photographs of the instruments are mine. Free to use with credit, not for profit.</p>
+  </footer>
+</div>
 <script src="instruments.js"></script>
 <script>
-const c=new URLSearchParams(location.search).get("c")||"";
-const found=instruments.filter(x=>x.countries.includes(c));
-const name=countryNames[c]||"Country not found";
-document.title=name+" - Magpie's Instrument Archive";
-document.getElementById("title").textContent=name;
-const puffins=["images/puffin1.jpg","images/puffin2.jpg","images/puffin3.jpg"];
-const rows=document.getElementById("rows");
-found.forEach((it,i)=>{
-  const url="instrument.html?id="+encodeURIComponent(it.id);
-  const row=document.createElement("div");row.className="row";
-  const th=document.createElement("a");th.href=url;th.className="thumb empty";
-  const img=new Image();img.alt=it.name+" (or placeholder puffin)";
-  img.src="images/"+it.id+".jpg";
-  img.onload=()=>th.classList.remove("empty");
-  img.onerror=()=>{img.src=puffins[i%puffins.length];img.alt="Puffin placeholder (no photo of "+it.name+" yet)";th.classList.remove("empty");};
+const c = new URLSearchParams(location.search).get("c") || "";
+const found = instruments.filter(x => x.countries.includes(c));
+const name = countryNames[c] || "Country not found";
+document.title = name + " - Magpie's Instrument Archive";
+document.getElementById("title").textContent = name;
+const rows = document.getElementById("rows");
+found.forEach(it => {
+  const url = "instrument.html?id=" + encodeURIComponent(it.id);
+  const row = document.createElement("div");
+  row.className = "row";
+  const th = document.createElement("a");
+  th.href = url;
+  th.className = "thumb empty";
+  const img = new Image();
+  img.alt = it.name;
+  img.src = "images/" + it.id + ".jpg";
+  img.onload = () => th.classList.remove("empty");
+  img.onerror = () => img.remove();
   th.append(img);
-  const txt=document.createElement("div");
-  const h=document.createElement("h3");const a=document.createElement("a");a.href=url;a.textContent=it.name;h.append(a);
-  const p=document.createElement("p");p.textContent=it.description;
-  txt.append(h,p);row.append(th,txt);rows.append(row);
+  const txt = document.createElement("div");
+  const h = document.createElement("h3");
+  const a = document.createElement("a");
+  a.href = url;
+  a.textContent = it.name;
+  h.append(a);
+  const p = document.createElement("p");
+  p.textContent = it.description;
+  txt.append(h, p);
+  row.append(th, txt);
+  rows.append(row);
 });
 </script>
 </body>
