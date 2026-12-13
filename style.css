@@ -5,7 +5,7 @@ h1{margin-bottom:2px}
 .small{font-size:smaller}
 nav{margin:10px 0}
 /* map */
-#world-map{display:block;width:100%;height:auto;border:1px solid #666;user-select:none;-webkit-user-select:none}
+#world-map{display:block;width:100%;height:auto;border:0;user-select:none;-webkit-user-select:none}
 #world-map .sea{fill:#cfe0f0}
 #world-map .country{fill:#e4e4e4;stroke:#aaa;stroke-width:.6;outline:none}
 #world-map .country.active{fill:#d33;stroke:#800000;stroke-width:1.2;cursor:pointer}

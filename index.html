@@ -206,6 +206,7 @@
 <circle id="JO-dot" class="dot" cx="1085.6" cy="263.6" r="7"><title>Jordan</title></circle>
 <circle id="PR-dot" class="dot" cx="567.8" cy="328.9" r="7"><title>Puerto Rico</title></circle>
 </svg>
+<p class="small" id="map-legend">Map colour shows the number of individual instruments owned: pale red = fewer, dark red = more. Each instrument is counted once, under its primary country of development.</p>
 
 <h3>Countries</h3>
 <ul id="country-list"></ul>
@@ -233,17 +234,42 @@ const allIso=[...new Set(instruments.flatMap(x=>x.countries))];
 document.getElementById("entry-count").textContent=instruments.length;
 document.getElementById("country-count").textContent=allIso.length;
 
-// make countries with instruments clickable
+// Count physical instruments, assigning each one to its primary historical country.
+// When no explicit mapCountry is supplied, the first country in the record is used.
+const physicalCounts={};
+instruments.forEach(item=>{
+  const country=item.mapCountry || item.countries[0];
+  if(country) physicalCounts[country]=(physicalCounts[country]||0)+(Number(item.quantity)||1);
+});
+const maxPhysicalCount=Math.max(1,...Object.values(physicalCounts));
+function redForCount(count){
+  if(!count)return "#f4f4f4";
+  const t=Math.sqrt(count/maxPhysicalCount);
+  const start=[255,226,226], end=[139,0,0];
+  const rgb=start.map((v,i)=>Math.round(v+(end[i]-v)*t));
+  return `rgb(${rgb.join(",")})`;
+}
+
+// Make countries clickable and shade them by physical instrument count.
 allIso.forEach(c=>{
-  [document.getElementById(c),document.getElementById(c+"-dot")].forEach(el=>{
+  const count=physicalCounts[c]||0;
+  const path=document.getElementById(c);
+  const dot=document.getElementById(c+"-dot");
+  [path,dot].forEach(el=>{
     if(!el)return;
     if(el.classList.contains("dot"))el.classList.add("on");
     el.classList.add("active");
     el.addEventListener("click",()=>{location.href="country.html?c="+c});
   });
+  if(path){
+    path.style.fill=redForCount(count);
+    const title=path.querySelector("title");
+    if(title) title.textContent=(countryNames[c]||title.textContent)+" — "+count+" physical instrument"+(count===1?"":"s");
+  }
+  if(dot) dot.setAttribute("title",(countryNames[c]||c)+" — "+count+" physical instrument"+(count===1?"":"s"));
 });
 
-// country list under the map
+// Country list still shows the catalogue's country associations.
 const cl=document.getElementById("country-list");
 allIso.map(c=>[c,countryNames[c]||c,instruments.filter(x=>x.countries.includes(c)).length]).sort((a,b)=>b[2]-a[2]||a[1].localeCompare(b[1])).forEach(([c,n,count])=>{
   const li=document.createElement("li");const a=document.createElement("a");
