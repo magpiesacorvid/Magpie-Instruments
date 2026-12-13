@@ -1,0 +1,19 @@
+Placeholder puffin images used when an instrument photo is missing:
+
+puffin1.jpg
+  Horned puffin (Fratercula corniculata)
+  Source: USFWS / Lisa Hupp (Alaska Maritime National Wildlife Refuge)
+  License: Public domain (U.S. government work)
+  https://commons.wikimedia.org/wiki/File:Horned_puffin_(50441795433).jpg
+
+puffin2.jpg
+  Atlantic puffin
+  Source: Anthony Brass (via Flickr / Wikimedia)
+  License: Public Domain Mark
+  https://commons.wikimedia.org/wiki/File:Puffin_(52910457620).jpg
+
+puffin3.jpg
+  Curious Puffin
+  Source: Cdogsea
+  License: CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Curious_Puffin.jpg
