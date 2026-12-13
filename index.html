@@ -234,7 +234,7 @@ const allIso=[...new Set(instruments.flatMap(x=>x.countries))];
 document.getElementById("entry-count").textContent=instruments.length;
 document.getElementById("country-count").textContent=allIso.length;
 
-// Count physical instruments, assigning each one to its primary historical country.
+// Count instruments, assigning each one to its primary historical country.
 // When no explicit mapCountry is supplied, the first country in the record is used.
 const physicalCounts={};
 instruments.forEach(item=>{
@@ -250,7 +250,7 @@ function redForCount(count){
   return `rgb(${rgb.join(",")})`;
 }
 
-// Make countries clickable and shade them by physical instrument count.
+// Make countries clickable and shade them by instrument count.
 allIso.forEach(c=>{
   const count=physicalCounts[c]||0;
   const path=document.getElementById(c);
@@ -264,9 +264,9 @@ allIso.forEach(c=>{
   if(path){
     path.style.fill=redForCount(count);
     const title=path.querySelector("title");
-    if(title) title.textContent=(countryNames[c]||title.textContent)+" — "+count+" physical instrument"+(count===1?"":"s");
+    if(title) title.textContent=(countryNames[c]||title.textContent)+" — "+count+" instrument"+(count===1?"":"s");
   }
-  if(dot) dot.setAttribute("title",(countryNames[c]||c)+" — "+count+" physical instrument"+(count===1?"":"s"));
+  if(dot) dot.setAttribute("title",(countryNames[c]||c)+" — "+count+" instrument"+(count===1?"":"s"));
 });
 
 // Country list still shows the catalogue's country associations.
