@@ -24,6 +24,7 @@
   </footer>
 </div>
 <script src="instruments.js"></script>
+<script src="photos.js"></script>
 <script>
 const c = new URLSearchParams(location.search).get("c") || "";
 const found = instruments.filter(x => x.countries.includes(c));
@@ -38,12 +39,7 @@ found.forEach(it => {
   const th = document.createElement("a");
   th.href = url;
   th.className = "thumb empty";
-  const img = new Image();
-  img.alt = it.name;
-  img.src = "images/" + it.id + ".jpg";
-  img.onload = () => th.classList.remove("empty");
-  img.onerror = () => img.remove();
-  th.append(img);
+  addThumbnail(th, it);
   const txt = document.createElement("div");
   const h = document.createElement("h3");
   const a = document.createElement("a");
@@ -57,5 +53,6 @@ found.forEach(it => {
   rows.append(row);
 });
 </script>
+<script src="borders.js"></script>
 </body>
 </html>

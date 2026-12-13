@@ -234,3 +234,69 @@ footer p { margin: 0.3em 0; }
 #tree li { margin: 0.2em 0; }
 #tree li.inst { list-style: disc; margin-left: 1em; }
 #unclassified { columns: 2; }
+
+/* random picture banners (see borders.js) */
+:root { --banner: clamp(32px, 9vw, 130px); }
+
+body {
+  position: relative;
+  min-height: 100vh;
+  padding: 0 var(--banner);
+}
+
+.banner {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--banner);
+  overflow: hidden;
+}
+.banner-left { left: 0; }
+.banner-right { right: 0; }
+
+.banner > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto 1 / 1; /* square space held until the picture loads */
+}
+
+@media print {
+  .banner { display: none; }
+  body { padding: 0; }
+}
+
+/* instrument photo gallery (see photos.js) */
+.gallery { position: relative; }
+.gallery-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(250, 246, 239, 0.9);
+  color: #7a1f1f;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+.gallery-arrow.prev { left: 8px; }
+.gallery-arrow.next { right: 8px; }
+.gallery-count {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 1px 10px;
+  border-radius: 10px;
+  background: rgba(250, 246, 239, 0.9);
+  font: 0.8em Lato, sans-serif;
+}
