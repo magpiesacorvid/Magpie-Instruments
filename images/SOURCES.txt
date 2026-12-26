@@ -1,4 +1,4 @@
-Placeholder puffin images used when an instrument photo is missing:
+Puffin images used when an instrument photo is missing:
 
 puffin1.jpg
   Horned puffin (Fratercula corniculata)

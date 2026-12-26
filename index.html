@@ -279,9 +279,9 @@ allIso.forEach(c=>{
   if(path){
     path.style.fill=redForCount(count);
     const title=path.querySelector("title");
-    if(title) title.textContent=(countryNames[c]||title.textContent)+" — "+count+" instrument"+(count===1?"":"s");
+    if(title) title.textContent=(countryNames[c]||title.textContent)+" - "+count+" instrument"+(count===1?"":"s");
   }
-  if(dot) dot.setAttribute("title",(countryNames[c]||c)+" — "+count+" instrument"+(count===1?"":"s"));
+  if(dot) dot.setAttribute("title",(countryNames[c]||c)+" - "+count+" instrument"+(count===1?"":"s"));
 });
 
 const cl=document.getElementById("country-list");

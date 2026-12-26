@@ -43,6 +43,14 @@ if (!it) {
   back.className = "back";
   back.textContent = "« More from " + (countryNames[first] || "this country");
   page.append(back, mk("h2", it.name));
+
+  const sheetLink = document.createElement("p");
+  sheetLink.className = "sheet-music-link";
+  const sheetAnchor = document.createElement("a");
+  sheetAnchor.href = "sheet-music.html?id=" + encodeURIComponent(it.id);
+  sheetAnchor.textContent = "View Sheet Music »";
+  sheetLink.append(sheetAnchor);
+  page.append(sheetLink);
   page.append(gallery(it));
   page.append(mk("h3", "Where It's From"));
   const w = document.createElement("div");
@@ -56,14 +64,14 @@ if (!it) {
     if (i < it.countries.length - 1) w.append(document.createTextNode(", "));
   });
   page.append(w);
-  page.append(mk("h3", "Hornbostel–Sachs Classification"));
+  page.append(mk("h3", "Hornbostel-Sachs Classification"));
   const hb = document.createElement("div");
   hb.className = "box";
   if (it.hs) {
     const a = document.createElement("a");
     a.href = "tree.html#" + encodeURIComponent(it.id);
     a.textContent = it.hs;
-    hb.append(a, document.createTextNode(" – see it on the construction tree"));
+    hb.append(a, document.createTextNode(" - see it on the construction tree"));
   }
   page.append(hb);
   [["Description", "description"], ["Tuning", "tuning"], ["When I Got It", "acquired"], ["Recordings", "recordings"], ["Notes", "notes"]].forEach(([t, k]) => {

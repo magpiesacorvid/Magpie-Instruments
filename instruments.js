@@ -20,7 +20,7 @@ const instruments = [
   {id:"MA-010", name:"Gadulka", photos:"gadulka", countries:["BG"], region:"Bulgaria",
    description:"", tuning:"", hs:"321.321-71", acquired:"", recordings:"", notes:""},
   {id:"MA-011", name:"Panduri", photos:"panduri", countries:["GE"], region:"Georgia",
-   description:"", tuning:"321.321-6", hs:"", acquired:"", recordings:"", notes:""},
+   description:"", tuning:"", hs:"321.321-6", acquired:"", recordings:"", notes:""},
   {id:"MA-012", name:"Trichordo Bouzouki", photos:"trichordobouzouki", countries:["GR"], region:"Greece",
    description:"", tuning:"", hs:"321.321-6", acquired:"", recordings:"", notes:""},
   {id:"MA-013", name:"Tetrachordo Bouzouki", photos:"tetrachordobouzouki", countries:["GR"], region:"Greece",
@@ -68,7 +68,7 @@ const instruments = [
   {id:"MA-033", name:"Nepali Sarangi", photos:"nepalisarangi", countries:["NP"], region:"Nepal",
    description:"", tuning:"", hs:"321.321-71", acquired:"", recordings:"", notes:""},
   {id:"MA-034", name:"Ravanhatha", photos:"ravanhatha", countries:["IN"], region:"Rajasthan / western India",
-   description:"", tuning:"321.31-71", hs:"", acquired:"", recordings:"", notes:""},
+   description:"", tuning:"", hs:"321.311-71", acquired:"", recordings:"", notes:""},
   {id:"MA-035", name:"Kantele", photos:"kantele", countries:["FI"], region:"Finland and Karelia",
    description:"", tuning:"", hs:"314.122-5", acquired:"", recordings:"", notes:""},
   {id:"MA-036", name:"Talharpa", photos:"talharpa", countries:["EE", "NO"], region:"Northern Europe / Baltic region",
@@ -170,6 +170,11 @@ const instruments = [
 
   {id:"MA-078", name:"Concert Zither", photos:"concertzither", countries:["DE","AT"], region:"Alpine Europe",
    description:"", tuning:"", hs:"314.122-6", acquired:"", recordings:"", notes:""}
+,
+  {id:"MA-082", name:"Baritone Ukulele", photos:"baritoneukulele", countries:["US"], region:"Hawaii / United States",
+   description:"", tuning:"", hs:"321.322-6", acquired:"", recordings:"", notes:""},
+  {id:"MA-083", name:"Kurdish Buzuq", photos:"kurdishbuzuq", countries:["TR", "IQ", "IR", "SY"], region:"Kurdish regions of West Asia",
+   description:"", tuning:"", hs:"321.321-6", acquired:"", recordings:"", notes:""}
 ];
 
 

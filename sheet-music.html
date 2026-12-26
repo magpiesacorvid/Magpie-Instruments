@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sheet Music - Magpie's Instrument Archive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1>Magpie's Instrument Archive</h1>
+    <p class="tagline">Instruments I own and where they come from</p>
+    <nav><a href="index.html">Home</a> · <a href="catalogue.html">Catalogue</a> · <a href="tree.html">Construction Tree</a></nav>
+  </header>
+  <div id="sheet-page"></div>
+  <footer>
+    <p>Photographs of the instruments are mine. Free to use with credit, not for profit.</p>
+  </footer>
+</div>
+<script src="instruments.js"></script>
+<script>
+"use strict";
+const params = new URLSearchParams(location.search);
+const id = params.get("id");
+const instrument = instruments.find(item => item.id === id);
+const page = document.getElementById("sheet-page");
+
+function element(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+if (instrument) {
+  document.title = "Sheet Music: " + instrument.name + " - Magpie's Instrument Archive";
+  const back = element("a", "« Back to " + instrument.name, "back");
+  back.href = "instrument.html?id=" + encodeURIComponent(instrument.id);
+  const heading = element("h2", "Sheet Music - " + instrument.name);
+  const list = element("ul");
+  page.replaceChildren(back, heading, list);
+
+  fetch("music-index.json")
+    .then(response => {
+      if (!response.ok) throw new Error("Could not load music index");
+      return response.json();
+    })
+    .then(index => {
+      const files = Array.isArray(index[instrument.photos]) ? index[instrument.photos] : [];
+      files.sort((a, b) => a.localeCompare(b));
+      for (const filename of files) {
+        const item = document.createElement("li");
+        const link = document.createElement("a");
+        link.href = "sheet-music/" +
+          encodeURIComponent(instrument.photos) + "/" +
+          filename.split("/").map(part => encodeURIComponent(part)).join("/");
+        link.textContent = filename;
+        item.append(link);
+        list.append(item);
+      }
+    })
+    .catch(error => console.error(error));
+} else {
+  document.title = "Instrument not found - Magpie's Instrument Archive";
+  page.replaceChildren(element("h2", "Instrument not found"));
+}
+</script>
+<script src="borders.js"></script>
+</body>
+</html>
