@@ -1,17 +1,11 @@
 # Sheet music folders
 
-Each instrument has its own folder here. Put PDF files in the matching folder.
+Add PDF files to the folder for the matching instrument. The website automatically lists PDFs on that instrument's Sheet Music page.
 
-## Updating the website
+Folder names use the instrument's existing `photos` slug from `instruments.js`.
 
-After adding, replacing, or deleting PDFs:
+Example:
+- `sheet-music/kantele/folk-song.pdf`
+- `sheet-music/oud/oud-exercises.pdf`
 
-1. Double-click `Update Sheet Music Index.bat` in the main website folder.
-2. The script scans every instrument folder and updates `music-index.json`.
-3. Upload the changed `music-index.json` and your added, replaced, or deleted PDF files along with the website.
-
-The website reads `music-index.json`. It does not contact GitHub, so the same files work on GitHub Pages or another static web host.
-
-Node.js must be installed to run the index updater. It uses no extra packages.
-
-PDFs in subfolders are included too. File names with spaces are supported.
+Only `.pdf` files are listed. You do not need to edit any HTML or JavaScript when adding PDFs.
