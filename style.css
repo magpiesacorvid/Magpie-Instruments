@@ -570,20 +570,15 @@ body {
   color: #3d5c48;
 }
 
-/* accessibility font toggle */
+/* accessibility font toggle — sits at bottom of page content */
 .a11y-bar {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: #163028;
-  color: #e8f0e4;
+  margin-top: 3em;
+  padding: 1em 0 0.5em;
+  border-top: 1px solid #8aab92;
   font-family: var(--site-font);
-  font-size: 13px;
-  padding: 6px 14px;
-  text-align: center;
-  z-index: 100;
-  border-top: 1px solid #2d5a3f;
+  font-size: 0.9em;
+  color: #3d5c48;
+  text-align: left;
 }
 .a11y-bar button {
   background: #d4e0d0;
@@ -591,14 +586,13 @@ body {
   border: 1px solid #4a6b52;
   border-radius: 0;
   font-family: var(--site-font);
-  font-size: 13px;
+  font-size: 0.9em;
   padding: 2px 10px;
-  margin-left: 8px;
+  margin-left: 6px;
   cursor: pointer;
 }
 .a11y-bar button:hover {
   background: #c5d4c0;
   text-decoration: underline;
 }
-body { padding-bottom: 36px; }
 

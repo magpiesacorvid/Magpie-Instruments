@@ -68,7 +68,8 @@
   const bar = document.createElement("div");
   bar.className = "a11y-bar";
   bar.innerHTML = 'Accessibility: <button type="button" id="a11y-font-btn">Use Times New Roman</button>';
-  document.body.append(bar);
+  const page = document.querySelector(".page") || document.body;
+  page.append(bar);
 
   const btn = document.getElementById("a11y-font-btn");
   const saved = localStorage.getItem("a11y-tnr") === "1";
