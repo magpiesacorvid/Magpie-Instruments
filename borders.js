@@ -62,3 +62,23 @@
   const watcher = new ResizeObserver(fill);
   [document.body, ...stacks].forEach(el => watcher.observe(el));
 })();
+
+// Accessibility font toggle — switches whole site to Times New Roman
+(() => {
+  const bar = document.createElement("div");
+  bar.className = "a11y-bar";
+  bar.innerHTML = 'Accessibility: <button type="button" id="a11y-font-btn">Use Times New Roman</button>';
+  document.body.append(bar);
+
+  const btn = document.getElementById("a11y-font-btn");
+  const saved = localStorage.getItem("a11y-tnr") === "1";
+  if (saved) {
+    document.body.classList.add("a11y-tnr");
+    btn.textContent = "Use site font";
+  }
+  btn.addEventListener("click", () => {
+    const on = document.body.classList.toggle("a11y-tnr");
+    localStorage.setItem("a11y-tnr", on ? "1" : "0");
+    btn.textContent = on ? "Use site font" : "Use Times New Roman";
+  });
+})();
