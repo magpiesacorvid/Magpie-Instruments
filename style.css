@@ -47,7 +47,7 @@ body.a11y-tnr {
 
 body {
   font-family: var(--site-font);
-  font-size: 17px;
+  font-size: calc(17px * var(--a11y-scale, 1));
   line-height: 1.55;
   color: #1e3a2f;
   background: #e8f0e4;
@@ -591,19 +591,19 @@ body {
 
 /* accessibility bar — fixed at bottom */
 .a11y-bar {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: #163028;
-  color: #e8f0e4;
+  position: fixed !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  background: #163028 !important;
+  color: #e8f0e4 !important;
   font-family: var(--site-font);
   font-size: 13px;
-  padding: 6px 12px;
-  z-index: 100;
+  padding: 6px 16px;
+  z-index: 9999;
   border-top: 1px solid #2d5a3f;
-  display: flex;
-  justify-content: flex-end;
+  display: flex !important;
+  justify-content: flex-end !important;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 10px;
@@ -629,8 +629,8 @@ body {
   background: #c5d4c0;
   text-decoration: underline;
 }
-#a11y-font-btn { font-family: "Times New Roman", Times, serif; }
-#a11y-dys-btn { font-family: "OpenDyslexic", sans-serif; }
+#a11y-font-btn { font-family: "Times New Roman", Times, serif !important; }
+#a11y-dys-btn { font-family: "OpenDyslexic", sans-serif !important; }
 .a11y-bar button.on {
   background: #2d5a3f;
   color: #e8f0e4;

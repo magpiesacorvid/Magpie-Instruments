@@ -118,12 +118,12 @@
   if (localStorage.getItem("a11y-dark") === "1") setDark(true);
   darkBtn.addEventListener("click", () => setDark(!document.body.classList.contains("dark-mode")));
 
-  // Font size — scale the body font so it actually changes
+  // Font size — scale via CSS variable so it actually changes everywhere
   let size = parseInt(localStorage.getItem("a11y-size") || "100", 10);
   const label = document.getElementById("a11y-size-label");
-  const basePx = 17;
   function applySize() {
-    document.body.style.fontSize = (basePx * size / 100) + "px";
+    document.documentElement.style.setProperty("--a11y-scale", (size / 100));
+    document.body.style.fontSize = "calc(17px * var(--a11y-scale, 1))";
     label.textContent = size + "%";
     localStorage.setItem("a11y-size", String(size));
   }
