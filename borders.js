@@ -63,23 +63,89 @@
   [document.body, ...stacks].forEach(el => watcher.observe(el));
 })();
 
-// Accessibility font toggle — switches whole site to Times New Roman
+
+// Accessibility controls: font, dark mode, dyslexia font, size
 (() => {
+  // Load Lexend for dyslexia option
+  if (!document.querySelector('link[href*="Lexend"]')) {
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = "https://fonts.googleapis.com/css2?family=Lexend:wght@400;500&display=swap";
+    document.head.append(link);
+  }
+
   const bar = document.createElement("div");
   bar.className = "a11y-bar";
-  bar.innerHTML = 'Accessibility: <button type="button" id="a11y-font-btn">Use Times New Roman</button>';
+  bar.innerHTML = `
+    <div class="a11y-row">
+      Accessibility
+      <button type="button" id="a11y-font-btn">Times New Roman</button>
+      <button type="button" id="a11y-dys-btn">Dyslexia font</button>
+      <button type="button" id="a11y-dark-btn">Dark mode</button>
+    </div>
+    <div class="a11y-row">
+      Font size
+      <span class="a11y-size">
+        <button type="button" id="a11y-smaller">−</button>
+        <span id="a11y-size-label">100%</span>
+        <button type="button" id="a11y-larger">+</button>
+      </span>
+    </div>
+  `;
   const page = document.querySelector(".page") || document.body;
   page.append(bar);
 
-  const btn = document.getElementById("a11y-font-btn");
-  const saved = localStorage.getItem("a11y-tnr") === "1";
-  if (saved) {
-    document.body.classList.add("a11y-tnr");
-    btn.textContent = "Use site font";
-  }
-  btn.addEventListener("click", () => {
-    const on = document.body.classList.toggle("a11y-tnr");
+  // Font toggle (Times New Roman)
+  const fontBtn = document.getElementById("a11y-font-btn");
+  function setFont(on) {
+    document.body.classList.toggle("a11y-tnr", on);
+    document.body.classList.remove("a11y-dyslexia");
+    fontBtn.classList.toggle("on", on);
+    document.getElementById("a11y-dys-btn").classList.remove("on");
     localStorage.setItem("a11y-tnr", on ? "1" : "0");
-    btn.textContent = on ? "Use site font" : "Use Times New Roman";
+    localStorage.setItem("a11y-dyslexia", "0");
+  }
+  if (localStorage.getItem("a11y-tnr") === "1") setFont(true);
+  fontBtn.addEventListener("click", () => setFont(!document.body.classList.contains("a11y-tnr")));
+
+  // Dyslexia font
+  const dysBtn = document.getElementById("a11y-dys-btn");
+  function setDys(on) {
+    document.body.classList.toggle("a11y-dyslexia", on);
+    document.body.classList.remove("a11y-tnr");
+    dysBtn.classList.toggle("on", on);
+    fontBtn.classList.remove("on");
+    localStorage.setItem("a11y-dyslexia", on ? "1" : "0");
+    localStorage.setItem("a11y-tnr", "0");
+  }
+  if (localStorage.getItem("a11y-dyslexia") === "1") setDys(true);
+  dysBtn.addEventListener("click", () => setDys(!document.body.classList.contains("a11y-dyslexia")));
+
+  // Dark mode
+  const darkBtn = document.getElementById("a11y-dark-btn");
+  function setDark(on) {
+    document.body.classList.toggle("dark-mode", on);
+    darkBtn.classList.toggle("on", on);
+    localStorage.setItem("a11y-dark", on ? "1" : "0");
+  }
+  if (localStorage.getItem("a11y-dark") === "1") setDark(true);
+  darkBtn.addEventListener("click", () => setDark(!document.body.classList.contains("dark-mode")));
+
+  // Font size
+  let size = parseInt(localStorage.getItem("a11y-size") || "100", 10);
+  const label = document.getElementById("a11y-size-label");
+  function applySize() {
+    document.documentElement.style.fontSize = size + "%";
+    label.textContent = size + "%";
+    localStorage.setItem("a11y-size", String(size));
+  }
+  applySize();
+  document.getElementById("a11y-smaller").addEventListener("click", () => {
+    size = Math.max(80, size - 10);
+    applySize();
+  });
+  document.getElementById("a11y-larger").addEventListener("click", () => {
+    size = Math.min(160, size + 10);
+    applySize();
   });
 })();

@@ -570,15 +570,17 @@ body {
   color: #3d5c48;
 }
 
-/* accessibility font toggle — sits at bottom of page content */
+/* accessibility controls */
 .a11y-bar {
   margin-top: 3em;
-  padding: 1em 0 0.5em;
+  padding: 1em 0 1.5em;
   border-top: 1px solid #8aab92;
   font-family: var(--site-font);
   font-size: 0.9em;
   color: #3d5c48;
-  text-align: left;
+}
+.a11y-bar .a11y-row {
+  margin: 0.4em 0;
 }
 .a11y-bar button {
   background: #d4e0d0;
@@ -588,11 +590,78 @@ body {
   font-family: var(--site-font);
   font-size: 0.9em;
   padding: 2px 10px;
-  margin-left: 6px;
+  margin-left: 4px;
+  margin-right: 2px;
   cursor: pointer;
 }
 .a11y-bar button:hover {
   background: #c5d4c0;
   text-decoration: underline;
 }
+.a11y-bar button.on {
+  background: #2d5a3f;
+  color: #e8f0e4;
+  border-color: #163028;
+}
+.a11y-size {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: 6px;
+}
+.a11y-size button {
+  min-width: 28px;
+  padding: 2px 6px;
+  margin: 0;
+}
+.a11y-size span {
+  min-width: 3em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
 
+/* dark mode */
+body.dark-mode {
+  background: #1a2a22;
+  color: #d4e4cf;
+}
+body.dark-mode .page { color: #d4e4cf; }
+body.dark-mode h1, body.dark-mode h2, body.dark-mode h3,
+body.dark-mode .cp-track-name { color: #e8f0e4; }
+body.dark-mode a { color: #8fbc8f; }
+body.dark-mode a:hover { color: #c5d5c0; }
+body.dark-mode nav a { color: #a8c5a0; }
+body.dark-mode .a11y-bar {
+  border-top-color: #3d5c48;
+  color: #a8c5a0;
+}
+body.dark-mode .a11y-bar button {
+  background: #2d5a3f;
+  color: #e8f0e4;
+  border-color: #6a8a6e;
+}
+body.dark-mode .a11y-bar button:hover {
+  background: #3d6b4f;
+}
+body.dark-mode .a11y-bar button.on {
+  background: #e8f0e4;
+  color: #163028;
+}
+body.dark-mode .cp-panel, body.dark-mode .cp-tab {
+  background: #243830;
+  color: #e8f0e4;
+  border-color: #3d5c48;
+}
+body.dark-mode .cp-btn {
+  background: #2d5a3f;
+  color: #e8f0e4;
+  border-color: #4a6b52;
+}
+body.dark-mode #world-map .sea { fill: #1e3a2f; }
+body.dark-mode #world-map .country { fill: #2d4a38; stroke: #6a8a6e; }
+body.dark-mode .row p { color: #c5d5c0; }
+
+/* dyslexia-friendly font (Lexend) */
+body.a11y-dyslexia {
+  --site-font: "Lexend", sans-serif;
+}
