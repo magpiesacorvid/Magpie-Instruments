@@ -1,11 +1,17 @@
 * { box-sizing: border-box; }
 
+/* Forest palette:
+   deep moss #1e3a2f, pine #2d5a3f, leaf #3d7a52,
+   pale undergrowth #e8f0e4, parchment green #eef4ea,
+   bark accents #4a3f32, needle dark #163028
+*/
+
 body {
   font-family: Georgia, "Times New Roman", serif;
   font-size: 17px;
   line-height: 1.55;
-  color: #2a2a2a;
-  background: #f4efe6;
+  color: #1e3a2f;
+  background: #e8f0e4;
   margin: 0;
   padding: 0;
 }
@@ -25,14 +31,14 @@ h1 {
   font-size: 1.85em;
   font-weight: 700;
   margin: 0 0 0.15em;
-  color: #1c1c1c;
+  color: #163028;
   letter-spacing: -0.01em;
 }
 
 .tagline {
   font-family: Lato, sans-serif;
   font-size: 0.92em;
-  color: #666;
+  color: #3d5c48;
   margin: 0 0 0.8em;
 }
 
@@ -43,37 +49,42 @@ nav {
 }
 
 nav a {
-  color: #7a1f1f;
+  color: #2d5a3f;
   text-decoration: none;
   margin-right: 0.15em;
 }
 
 nav a:hover {
   text-decoration: underline;
+  color: #1e3a2f;
 }
 
 a {
-  color: #7a1f1f;
+  color: #2d5a3f;
   text-decoration: none;
 }
 
 a:hover {
-  color: #a32a2a;
+  color: #163028;
   text-decoration: underline;
+}
+
+a:visited {
+  color: #3d6b4f;
 }
 
 h2 {
   font-family: Lato, Georgia, serif;
   font-size: 1.3em;
   margin: 1.5em 0 0.5em;
-  color: #222;
+  color: #163028;
 }
 
 h3 {
   font-family: Lato, Georgia, serif;
   font-size: 1.05em;
   margin: 1.1em 0 0.25em;
-  color: #333;
+  color: #1e3a2f;
 }
 
 .back {
@@ -81,40 +92,48 @@ h3 {
   margin: 0.5em 0 1.2em;
 }
 
-/* map */
+/* map — cooler water, soft forest land, no rounded corners */
 #world-map {
   display: block;
   width: 100%;
   height: auto;
-  background: #e4edf4;
-  border-radius: 6px;
+  background: #c5d9c8;
+  border-radius: 0;
   margin: 0.6em 0 1.2em;
+  border: 1px solid #8aab92;
 }
 
-#world-map .sea { fill: #d0e0ec; }
+#world-map .sea { fill: #b8d0c0; }
 #world-map .country {
-  fill: #e6e0d4;
-  stroke: #b8ad96;
+  fill: #dce8d8;
+  stroke: #8aab92;
   stroke-width: 0.55;
 }
 #world-map .country.active {
-  fill: #c43c3c;
-  stroke: #6e1010;
+  fill: #2d6a4f;
+  stroke: #1e3a2f;
   stroke-width: 1;
   cursor: pointer;
 }
 #world-map .country.active:hover,
 #world-map .dot:hover {
-  fill: #9a2222;
+  fill: #1b4332;
 }
 #world-map .dot {
   display: none;
-  fill: #c43c3c;
-  stroke: #6e1010;
+  fill: #2d6a4f;
+  stroke: #1e3a2f;
   stroke-width: 1.8;
   cursor: pointer;
 }
 #world-map .dot.on { display: inline; }
+
+/* Karelia + Murmansk drawn as part of Finland — match hover with the main path */
+#world-map #FI-karelia.active:hover,
+#world-map #FI-murmansk.active:hover {
+  fill: #1b4332;
+  stroke: #1b4332;
+}
 
 #country-list {
   columns: 3;
@@ -129,7 +148,7 @@ h3 {
   font-family: Lato, sans-serif;
 }
 
-/* instrument rows - less rigid */
+/* instrument rows */
 .row {
   display: flex;
   gap: 1.4em;
@@ -141,9 +160,10 @@ h3 {
   flex: 0 0 180px;
   width: 180px;
   height: 135px;
-  background: #ebe4d6;
+  background: #d4e0d0;
   overflow: hidden;
-  border-radius: 4px;
+  border-radius: 0;
+  border: 1px solid #8aab92;
 }
 
 .thumb img {
@@ -154,20 +174,20 @@ h3 {
 }
 
 .thumb.empty {
-  /* just a quiet empty space, no dashed border */
-  background: #ebe4d6;
+  background: #d4e0d0;
 }
 
 .row h3 { margin: 0 0 0.3em; }
-.row p { margin: 0; color: #444; font-size: 0.95em; }
+.row p { margin: 0; color: #2a4a38; font-size: 0.95em; }
 
 .photo {
   max-width: 480px;
   height: 360px;
-  background: #ebe4d6;
+  background: #d4e0d0;
   margin: 0.6em 0 1.2em;
   overflow: hidden;
-  border-radius: 4px;
+  border-radius: 0;
+  border: 1px solid #8aab92;
 }
 
 .photo img {
@@ -178,14 +198,14 @@ h3 {
 }
 
 .photo.empty {
-  /* quiet empty, no border treatment */
 }
 
 .box {
-  background: #faf6ef;
+  background: #eef4ea;
   padding: 0.55em 0.75em;
   margin: 0 0 0.9em;
-  border-radius: 3px;
+  border-radius: 0;
+  border: 1px solid #b5c9b0;
   min-height: 2.4em;
   white-space: pre-wrap;
 }
@@ -193,27 +213,27 @@ h3 {
 footer {
   margin-top: 3em;
   padding-top: 1em;
-  border-top: 1px solid #d8d0c0;
+  border-top: 1px solid #a8c0a8;
   font-family: Lato, sans-serif;
   font-size: 0.82em;
-  color: #666;
+  color: #3d5c48;
 }
 
 footer p { margin: 0.3em 0; }
 
-/* small decorative puffin - used sparingly */
 .deco {
   float: right;
   width: 110px;
   margin: 0 0 0.8em 1.2em;
-  border-radius: 4px;
+  border-radius: 0;
   opacity: 0.92;
+  border: 1px solid #8aab92;
 }
 
 .deco img {
   width: 100%;
   display: block;
-  border-radius: 4px;
+  border-radius: 0;
 }
 
 @media (max-width: 640px) {
@@ -228,7 +248,7 @@ footer p { margin: 0.3em 0; }
   list-style: none;
   margin: 4px 0;
   padding-left: 1.3em;
-  border-left: 1px solid #d0c8b8;
+  border-left: 1px solid #a8c0a8;
 }
 #tree > ul { border-left: none; padding-left: 0; }
 #tree li { margin: 0.2em 0; }
@@ -264,7 +284,8 @@ body {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: auto 1 / 1; /* square space held until the picture loads */
+  aspect-ratio: auto 1 / 1;
+  border-radius: 0;
 }
 
 @media print {
@@ -280,10 +301,10 @@ body {
   transform: translateY(-50%);
   width: 40px;
   height: 40px;
-  border: 0;
-  border-radius: 50%;
-  background: rgba(250, 246, 239, 0.9);
-  color: #7a1f1f;
+  border: 1px solid #8aab92;
+  border-radius: 0;
+  background: #eef4ea;
+  color: #2d5a3f;
   font-size: 28px;
   line-height: 1;
   cursor: pointer;
@@ -296,56 +317,59 @@ body {
   left: 50%;
   transform: translateX(-50%);
   padding: 1px 10px;
-  border-radius: 10px;
-  background: rgba(250, 246, 239, 0.9);
+  border-radius: 0;
+  background: #eef4ea;
+  border: 1px solid #8aab92;
   font: 0.8em Lato, sans-serif;
+  color: #1e3a2f;
 }
 
-
-/* country music player (see country-player.js) */
-
-/* country music player */
+/* country music player — simple, coded */
 .country-player {
   position: fixed;
   top: 0;
-  right: calc(var(--banner) + 22px);
+  right: calc(var(--banner) + 20px);
   z-index: 50;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: Lato, sans-serif;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
 }
+
 .cp-tab {
-  min-width: 76px;
-  height: 27px;
-  padding: 2px 9px 4px;
-  border: 1px solid #9b927f;
-  border-top: 0;
-  border-radius: 0 0 0 0;
-  background: #e9e2d5;
-  color: #29251f;
-  font: 15px Georgia, "Times New Roman", serif;
-  text-align: center;
-  cursor: pointer;
-  box-shadow: none;
-}
-.cp-tab:hover,
-.country-player.cp-open .cp-tab { background: #e9e2d5; text-decoration: underline; }
-.cp-panel {
-  width: 275px;
-  max-width: calc(100vw - 24px);
-  background: #f4efe6;
-  border: 1px solid #9b927f;
+  min-width: 70px;
+  height: 26px;
+  padding: 2px 8px;
+  border: 1px solid #4a6b52;
   border-top: 0;
   border-radius: 0;
-  box-shadow: 2px 3px 4px rgba(40,30,20,.12);
+  background: #d4e0d0;
+  color: #163028;
+  font: 13px Lato, sans-serif;
+  text-align: center;
+  cursor: pointer;
+}
+
+.cp-tab:hover,
+.country-player.cp-open .cp-tab {
+  background: #c5d4c0;
+  text-decoration: underline;
+}
+
+.cp-panel {
+  width: 280px;
+  max-width: calc(100vw - 20px);
+  background: #e8f0e4;
+  border: 1px solid #4a6b52;
+  border-top: 0;
+  border-radius: 0;
   overflow: hidden;
   max-height: 0;
   opacity: 0;
-  transform: none;
-  transition: max-height .22s ease, opacity .15s ease;
+  transition: max-height .18s ease, opacity .1s ease;
   pointer-events: none;
 }
+
 .country-player:hover .cp-panel,
 .country-player:focus-within .cp-panel,
 .country-player.cp-open .cp-panel {
@@ -353,39 +377,158 @@ body {
   opacity: 1;
   pointer-events: auto;
 }
-.cp-panel-inner { padding: .65em; }
-.cp-now-playing { display:flex; align-items:center; gap:.65em; margin-bottom:.6em; }
+
+.cp-panel-inner { padding: .6em; }
+
+.cp-now-playing {
+  display: flex;
+  align-items: center;
+  gap: .5em;
+  margin-bottom: .5em;
+}
+
 .cp-art {
-  width: 68px; height: 68px; flex:0 0 68px;
-  overflow:hidden; background:#e8e1d5; color:#4b463d;
-  display:flex; align-items:center; justify-content:center;
-  font: 12px Georgia,serif; text-align:center;
-  border: 1px solid #b9af9d; border-radius:0;
+  width: 56px;
+  height: 56px;
+  flex: 0 0 56px;
+  overflow: hidden;
+  background: #d4e0d0;
+  color: #3d5c48;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 11px Lato, sans-serif;
+  text-align: center;
+  border: 1px solid #6a8a6e;
+  border-radius: 0;
 }
-.cp-art img { width:100%; height:100%; object-fit:cover; display:block; }
-.cp-text { min-width:0; }
-.cp-track-name { font-weight:normal; font-size:.95em; color:#29251f; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.cp-track-count { font-size:.78em; color:#696256; }
-.cp-seek-row { display:flex; align-items:center; gap:.4em; margin-bottom:.55em; }
-.cp-time { font-size:.72em; color:#696256; font-variant-numeric:tabular-nums; flex:0 0 auto; width:2.6em; }
-.cp-time.cp-time-end { text-align:right; }
-.cp-seek, .cp-volume { flex:1; accent-color:#746b5c; }
-.cp-controls { display:flex; justify-content:space-between; gap:.25em; margin-bottom:.6em; }
+
+.cp-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cp-text { min-width: 0; }
+
+.cp-track-name {
+  font-size: .9em;
+  color: #163028;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cp-track-count {
+  font-size: .75em;
+  color: #3d5c48;
+}
+
+.cp-seek-row {
+  display: flex;
+  align-items: center;
+  gap: .3em;
+  margin-bottom: .45em;
+}
+
+.cp-time {
+  font-size: .7em;
+  color: #3d5c48;
+  font-variant-numeric: tabular-nums;
+  width: 2.4em;
+}
+
+.cp-time.cp-time-end { text-align: right; }
+
+.cp-seek,
+.cp-volume {
+  flex: 1;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  background: #c5d4c0;
+  border: 1px solid #6a8a6e;
+  border-radius: 0;
+  outline: none;
+}
+
+.cp-seek::-webkit-slider-thumb,
+.cp-volume::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  background: #2d5a3f;
+  border: 1px solid #163028;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.cp-seek::-moz-range-thumb,
+.cp-volume::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  background: #2d5a3f;
+  border: 1px solid #163028;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.cp-seek::-moz-range-track,
+.cp-volume::-moz-range-track {
+  height: 6px;
+  background: #c5d4c0;
+  border: 1px solid #6a8a6e;
+  border-radius: 0;
+}
+
+.cp-controls {
+  display: flex;
+  gap: .25em;
+  margin-bottom: .45em;
+}
+
 .cp-btn {
-  min-width:32px; height:27px; padding:2px 5px;
-  border:1px solid #b9af9d; border-radius:0;
-  background:#eee8dc; color:#29251f;
-  font:13px Georgia,"Times New Roman",serif;
-  cursor:pointer; flex:0 0 auto;
+  min-width: 32px;
+  height: 24px;
+  padding: 1px 5px;
+  border: 1px solid #6a8a6e;
+  border-radius: 0;
+  background: #d4e0d0;
+  color: #163028;
+  font: 11px Lato, sans-serif;
+  cursor: pointer;
+  flex: 1;
 }
-.cp-btn:hover { background:#e4dccd; text-decoration:underline; }
-.cp-btn.on { background:#ded6c7; color:#29251f; border-color:#8e8574; }
-.cp-btn-play { width:38px; height:27px; font-size:14px; background:#eee8dc; color:#29251f; }
-.cp-btn-play:hover { background:#e4dccd; }
-.cp-volume-row { display:flex; align-items:center; gap:.5em; font-size:.78em; color:#514b40; }
-@media (max-width:640px) {
-  .country-player { right:10px; }
-  .cp-panel { width:250px; }
+
+.cp-btn:hover {
+  background: #c5d4c0;
+  text-decoration: underline;
+}
+
+.cp-btn.on {
+  background: #b5c9b0;
+  border-color: #4a6b52;
+}
+
+.cp-btn-play {
+  width: 36px;
+  flex: 0 0 36px;
+  font-size: 13px;
+}
+
+.cp-volume-row {
+  display: flex;
+  align-items: center;
+  gap: .4em;
+  font-size: .75em;
+  color: #3d5c48;
+}
+
+@media (max-width: 640px) {
+  .country-player { right: 8px; }
+  .cp-panel { width: 250px; }
 }
 
 /* sheet music links */
@@ -401,56 +544,8 @@ body {
   line-height: 1.9;
 }
 
-/* Karelia is drawn as part of Finland, without a visible internal border. */
-#world-map #FI-karelia.active:hover {
-  fill: #9a2222;
-  stroke: #9a2222;
-}
-
-
-/* Warmer paper and forest-green lettering */
-body {
-  background: #eee6d5;
-  color: #294532;
-}
-h1, h2, h3, h4, p, li, label, small, figcaption {
-  color: #294532;
-}
-a, nav a, .back a {
-  color: #355b3d;
-}
-a:visited {
-  color: #49634a;
-}
-a:hover {
-  color: #1f3d2a;
-}
-.tagline, .cp-time, .cp-volume-row, .cp-art {
-  color: #49634a;
-}
-.cp-tab {
-  background: #e5dcc8;
-  color: #294532;
-}
-.cp-tab:hover,
-.country-player.cp-open .cp-tab {
-  background: #e5dcc8;
-  color: #1f3d2a;
-}
-.cp-panel {
-  background: #eee6d5;
-  color: #294532;
-}
-.cp-track-name, .cp-track-count, .cp-btn, .cp-btn-play {
-  color: #294532;
-}
-.cp-btn, .cp-btn-play {
-  background: #e7deca;
-}
-.cp-btn:hover, .cp-btn-play:hover {
-  background: #ddd2bb;
-  color: #1f3d2a;
-}
-.cp-seek, .cp-volume {
-  accent-color: #496b4d;
+/* small utility */
+.small {
+  font-size: 0.88em;
+  color: #3d5c48;
 }
