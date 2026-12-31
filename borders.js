@@ -66,14 +66,6 @@
 
 // Accessibility controls: font, dark mode, dyslexia font, size
 (() => {
-  // Load Lexend for dyslexia option
-  if (!document.querySelector('link[href*="Lexend"]')) {
-    const link = document.createElement("link");
-    link.rel = "stylesheet";
-    link.href = "https://fonts.googleapis.com/css2?family=Lexend:wght@400;500&display=swap";
-    document.head.append(link);
-  }
-
   const bar = document.createElement("div");
   bar.className = "a11y-bar";
   bar.innerHTML = `
@@ -126,11 +118,12 @@
   if (localStorage.getItem("a11y-dark") === "1") setDark(true);
   darkBtn.addEventListener("click", () => setDark(!document.body.classList.contains("dark-mode")));
 
-  // Font size
+  // Font size — scale the body font so it actually changes
   let size = parseInt(localStorage.getItem("a11y-size") || "100", 10);
   const label = document.getElementById("a11y-size-label");
+  const basePx = 17;
   function applySize() {
-    document.documentElement.style.fontSize = size + "%";
+    document.body.style.fontSize = (basePx * size / 100) + "px";
     label.textContent = size + "%";
     localStorage.setItem("a11y-size", String(size));
   }
@@ -140,7 +133,7 @@
     applySize();
   });
   document.getElementById("a11y-larger").addEventListener("click", () => {
-    size = Math.min(160, size + 10);
+    size = Math.min(180, size + 10);
     applySize();
   });
 })();

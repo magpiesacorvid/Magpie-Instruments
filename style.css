@@ -11,6 +11,25 @@
   font-style: italic;
 }
 
+
+@font-face {
+  font-family: "OpenDyslexic";
+  src: url("fonts/OpenDyslexic-Regular.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: "OpenDyslexic";
+  src: url("fonts/OpenDyslexic-Bold.otf") format("opentype");
+  font-weight: bold;
+  font-style: normal;
+}
+@font-face {
+  font-family: "OpenDyslexic";
+  src: url("fonts/OpenDyslexic-Italic.otf") format("opentype");
+  font-weight: normal;
+  font-style: italic;
+}
 :root {
   --site-font: "RusticChanger", Georgia, serif;
 }
@@ -584,9 +603,10 @@ body {
   z-index: 100;
   border-top: 1px solid #2d5a3f;
   display: flex;
+  justify-content: flex-end;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 14px;
+  gap: 8px 10px;
 }
 .a11y-bar .a11y-row {
   display: flex;
@@ -609,6 +629,8 @@ body {
   background: #c5d4c0;
   text-decoration: underline;
 }
+#a11y-font-btn { font-family: "Times New Roman", Times, serif; }
+#a11y-dys-btn { font-family: "OpenDyslexic", sans-serif; }
 .a11y-bar button.on {
   background: #2d5a3f;
   color: #e8f0e4;
@@ -673,5 +695,5 @@ body.dark-mode .row p { color: #c5d5c0; }
 
 /* dyslexia-friendly font */
 body.a11y-dyslexia {
-  --site-font: "Lexend", sans-serif;
+  --site-font: "OpenDyslexic", sans-serif;
 }
