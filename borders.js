@@ -77,23 +77,18 @@
   const bar = document.createElement("div");
   bar.className = "a11y-bar";
   bar.innerHTML = `
-    <div class="a11y-row">
-      Accessibility
-      <button type="button" id="a11y-font-btn">Times New Roman</button>
-      <button type="button" id="a11y-dys-btn">Dyslexia font</button>
-      <button type="button" id="a11y-dark-btn">Dark mode</button>
-    </div>
-    <div class="a11y-row">
-      Font size
-      <span class="a11y-size">
-        <button type="button" id="a11y-smaller">−</button>
-        <span id="a11y-size-label">100%</span>
-        <button type="button" id="a11y-larger">+</button>
-      </span>
-    </div>
+    <span>Accessibility</span>
+    <button type="button" id="a11y-font-btn">Times New Roman</button>
+    <button type="button" id="a11y-dys-btn">Dyslexia font</button>
+    <button type="button" id="a11y-dark-btn">Dark mode</button>
+    <span class="a11y-size">
+      Size
+      <button type="button" id="a11y-smaller">−</button>
+      <span id="a11y-size-label">100%</span>
+      <button type="button" id="a11y-larger">+</button>
+    </span>
   `;
-  const page = document.querySelector(".page") || document.body;
-  page.append(bar);
+  document.body.append(bar);
 
   // Font toggle (Times New Roman)
   const fontBtn = document.getElementById("a11y-font-btn");

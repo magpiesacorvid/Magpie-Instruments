@@ -570,17 +570,29 @@ body {
   color: #3d5c48;
 }
 
-/* accessibility controls */
+/* accessibility bar — fixed at bottom */
 .a11y-bar {
-  margin-top: 3em;
-  padding: 1em 0 1.5em;
-  border-top: 1px solid #8aab92;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #163028;
+  color: #e8f0e4;
   font-family: var(--site-font);
-  font-size: 0.9em;
-  color: #3d5c48;
+  font-size: 13px;
+  padding: 6px 12px;
+  z-index: 100;
+  border-top: 1px solid #2d5a3f;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
 }
 .a11y-bar .a11y-row {
-  margin: 0.4em 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
 }
 .a11y-bar button {
   background: #d4e0d0;
@@ -588,10 +600,9 @@ body {
   border: 1px solid #4a6b52;
   border-radius: 0;
   font-family: var(--site-font);
-  font-size: 0.9em;
-  padding: 2px 10px;
-  margin-left: 4px;
-  margin-right: 2px;
+  font-size: 13px;
+  padding: 2px 8px;
+  margin: 0;
   cursor: pointer;
 }
 .a11y-bar button:hover {
@@ -601,24 +612,24 @@ body {
 .a11y-bar button.on {
   background: #2d5a3f;
   color: #e8f0e4;
-  border-color: #163028;
+  border-color: #e8f0e4;
 }
 .a11y-size {
   display: inline-flex;
   align-items: center;
   gap: 2px;
-  margin-left: 6px;
 }
 .a11y-size button {
-  min-width: 28px;
+  min-width: 26px;
   padding: 2px 6px;
-  margin: 0;
 }
 .a11y-size span {
-  min-width: 3em;
+  min-width: 2.8em;
   text-align: center;
   font-variant-numeric: tabular-nums;
+  color: #e8f0e4;
 }
+body { padding-bottom: 42px; }
 
 /* dark mode */
 body.dark-mode {
@@ -632,17 +643,16 @@ body.dark-mode a { color: #8fbc8f; }
 body.dark-mode a:hover { color: #c5d5c0; }
 body.dark-mode nav a { color: #a8c5a0; }
 body.dark-mode .a11y-bar {
+  background: #0f1a14;
   border-top-color: #3d5c48;
-  color: #a8c5a0;
+  color: #c5d5c0;
 }
 body.dark-mode .a11y-bar button {
   background: #2d5a3f;
   color: #e8f0e4;
   border-color: #6a8a6e;
 }
-body.dark-mode .a11y-bar button:hover {
-  background: #3d6b4f;
-}
+body.dark-mode .a11y-bar button:hover { background: #3d6b4f; }
 body.dark-mode .a11y-bar button.on {
   background: #e8f0e4;
   color: #163028;
@@ -661,7 +671,7 @@ body.dark-mode #world-map .sea { fill: #1e3a2f; }
 body.dark-mode #world-map .country { fill: #2d4a38; stroke: #6a8a6e; }
 body.dark-mode .row p { color: #c5d5c0; }
 
-/* dyslexia-friendly font (Lexend) */
+/* dyslexia-friendly font */
 body.a11y-dyslexia {
   --site-font: "Lexend", sans-serif;
 }
