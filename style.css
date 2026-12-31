@@ -303,171 +303,89 @@ body {
 
 
 /* country music player (see country-player.js) */
+
+/* country music player */
 .country-player {
   position: fixed;
   top: 0;
   right: calc(var(--banner) + 22px);
   z-index: 50;
-  font-family: Lato, sans-serif;
+  font-family: Georgia, "Times New Roman", serif;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
 }
-
 .cp-tab {
-  width: 42px;
-  height: 30px;
-  border: 1px solid #6e1a1a;
-  border-top: none;
-  border-radius: 0 0 10px 10px;
-  background: #7a1f1f;
-  color: #f4efe6;
-  font-size: 1.15em;
-  line-height: 1;
+  min-width: 76px;
+  height: 27px;
+  padding: 2px 9px 4px;
+  border: 1px solid #9b927f;
+  border-top: 0;
+  border-radius: 0 0 0 0;
+  background: #e9e2d5;
+  color: #29251f;
+  font: 15px Georgia, "Times New Roman", serif;
+  text-align: center;
   cursor: pointer;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-  flex: 0 0 auto;
+  box-shadow: none;
 }
-
 .cp-tab:hover,
-.country-player.cp-open .cp-tab { background: #9a2222; }
-
+.country-player.cp-open .cp-tab { background: #e9e2d5; text-decoration: underline; }
 .cp-panel {
-  width: 260px;
-  max-width: calc(100vw - 2 * var(--banner) - 20px);
-  background: #faf6ef;
-  border: 1px solid #d8cdb4;
-  border-top: none;
-  border-radius: 0 0 10px 10px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  width: 275px;
+  max-width: calc(100vw - 24px);
+  background: #f4efe6;
+  border: 1px solid #9b927f;
+  border-top: 0;
+  border-radius: 0;
+  box-shadow: 2px 3px 4px rgba(40,30,20,.12);
   overflow: hidden;
   max-height: 0;
   opacity: 0;
-  transform: translateY(-6px);
-  transition: max-height 0.3s ease, opacity 0.2s ease, transform 0.3s ease;
+  transform: none;
+  transition: max-height .22s ease, opacity .15s ease;
   pointer-events: none;
 }
-
 .country-player:hover .cp-panel,
 .country-player:focus-within .cp-panel,
 .country-player.cp-open .cp-panel {
-  max-height: 320px;
+  max-height: 360px;
   opacity: 1;
-  transform: translateY(0);
   pointer-events: auto;
 }
-
-.cp-panel-inner { padding: 0.8em; }
-
-.cp-now-playing {
-  display: flex;
-  align-items: center;
-  gap: 0.65em;
-  margin-bottom: 0.7em;
-}
-
+.cp-panel-inner { padding: .65em; }
+.cp-now-playing { display:flex; align-items:center; gap:.65em; margin-bottom:.6em; }
 .cp-art {
-  width: 52px;
-  height: 52px;
-  flex: 0 0 auto;
-  border-radius: 5px;
-  overflow: hidden;
-  background: #7a1f1f;
-  color: #f4efe6;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.4em;
+  width: 68px; height: 68px; flex:0 0 68px;
+  overflow:hidden; background:#e8e1d5; color:#4b463d;
+  display:flex; align-items:center; justify-content:center;
+  font: 12px Georgia,serif; text-align:center;
+  border: 1px solid #b9af9d; border-radius:0;
 }
-
-.cp-art img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.cp-text { min-width: 0; }
-
-.cp-track-name {
-  font-weight: 700;
-  font-size: 0.92em;
-  color: #2a2a2a;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.cp-track-count {
-  font-size: 0.78em;
-  color: #777;
-}
-
-.cp-seek-row {
-  display: flex;
-  align-items: center;
-  gap: 0.5em;
-  margin-bottom: 0.6em;
-}
-
-.cp-time {
-  font-size: 0.72em;
-  color: #777;
-  font-variant-numeric: tabular-nums;
-  flex: 0 0 auto;
-  width: 2.6em;
-}
-
-.cp-time.cp-time-end { text-align: right; }
-
-.cp-seek { flex: 1; accent-color: #7a1f1f; }
-
-.cp-controls {
-  display: flex;
-  justify-content: space-between;
-  gap: 0.3em;
-  margin-bottom: 0.65em;
-}
-
+.cp-art img { width:100%; height:100%; object-fit:cover; display:block; }
+.cp-text { min-width:0; }
+.cp-track-name { font-weight:normal; font-size:.95em; color:#29251f; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.cp-track-count { font-size:.78em; color:#696256; }
+.cp-seek-row { display:flex; align-items:center; gap:.4em; margin-bottom:.55em; }
+.cp-time { font-size:.72em; color:#696256; font-variant-numeric:tabular-nums; flex:0 0 auto; width:2.6em; }
+.cp-time.cp-time-end { text-align:right; }
+.cp-seek, .cp-volume { flex:1; accent-color:#746b5c; }
+.cp-controls { display:flex; justify-content:space-between; gap:.25em; margin-bottom:.6em; }
 .cp-btn {
-  width: 32px;
-  height: 32px;
-  border: 1px solid #d8cdb4;
-  border-radius: 50%;
-  background: #fff;
-  color: #7a1f1f;
-  font-size: 0.95em;
-  line-height: 1;
-  cursor: pointer;
-  flex: 0 0 auto;
+  min-width:32px; height:27px; padding:2px 5px;
+  border:1px solid #b9af9d; border-radius:0;
+  background:#eee8dc; color:#29251f;
+  font:13px Georgia,"Times New Roman",serif;
+  cursor:pointer; flex:0 0 auto;
 }
-
-.cp-btn:hover { background: #f1e9d8; }
-.cp-btn.on { background: #7a1f1f; color: #fff; border-color: #7a1f1f; }
-
-.cp-btn-play {
-  width: 38px;
-  height: 38px;
-  font-size: 1.1em;
-  background: #7a1f1f;
-  color: #fff;
-}
-.cp-btn-play:hover { background: #9a2222; }
-
-
-.cp-volume-row {
-  display: flex;
-  align-items: center;
-  gap: 0.5em;
-  font-size: 0.78em;
-  color: #666;
-}
-
-.cp-volume { flex: 1; accent-color: #7a1f1f; }
-
-@media (max-width: 640px) {
-  .country-player { right: 10px; }
-  .cp-panel { width: 230px; }
+.cp-btn:hover { background:#e4dccd; text-decoration:underline; }
+.cp-btn.on { background:#ded6c7; color:#29251f; border-color:#8e8574; }
+.cp-btn-play { width:38px; height:27px; font-size:14px; background:#eee8dc; color:#29251f; }
+.cp-btn-play:hover { background:#e4dccd; }
+.cp-volume-row { display:flex; align-items:center; gap:.5em; font-size:.78em; color:#514b40; }
+@media (max-width:640px) {
+  .country-player { right:10px; }
+  .cp-panel { width:250px; }
 }
 
 /* sheet music links */
@@ -481,4 +399,58 @@ body {
 #sheet-page ul {
   padding-left: 1.4em;
   line-height: 1.9;
+}
+
+/* Karelia is drawn as part of Finland, without a visible internal border. */
+#world-map #FI-karelia.active:hover {
+  fill: #9a2222;
+  stroke: #9a2222;
+}
+
+
+/* Warmer paper and forest-green lettering */
+body {
+  background: #eee6d5;
+  color: #294532;
+}
+h1, h2, h3, h4, p, li, label, small, figcaption {
+  color: #294532;
+}
+a, nav a, .back a {
+  color: #355b3d;
+}
+a:visited {
+  color: #49634a;
+}
+a:hover {
+  color: #1f3d2a;
+}
+.tagline, .cp-time, .cp-volume-row, .cp-art {
+  color: #49634a;
+}
+.cp-tab {
+  background: #e5dcc8;
+  color: #294532;
+}
+.cp-tab:hover,
+.country-player.cp-open .cp-tab {
+  background: #e5dcc8;
+  color: #1f3d2a;
+}
+.cp-panel {
+  background: #eee6d5;
+  color: #294532;
+}
+.cp-track-name, .cp-track-count, .cp-btn, .cp-btn-play {
+  color: #294532;
+}
+.cp-btn, .cp-btn-play {
+  background: #e7deca;
+}
+.cp-btn:hover, .cp-btn-play:hover {
+  background: #ddd2bb;
+  color: #1f3d2a;
+}
+.cp-seek, .cp-volume {
+  accent-color: #496b4d;
 }

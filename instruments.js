@@ -226,5 +226,6 @@ const countryNames = {
  "BA": "Bosnia and Herzegovina",
  "CZ": "Czechia",
  "PH": "Phillipines",
- "PL": "Poland"
+ "PL": "Poland",
+ "PS": "Palestine"
 };

@@ -85,7 +85,7 @@
     const tab = document.createElement("button");
     tab.type = "button";
     tab.className = "cp-tab";
-    tab.textContent = "♪";
+    tab.textContent = "Music";
     tab.setAttribute("aria-label", "Music player");
     tab.setAttribute("aria-expanded", "false");
 
@@ -100,7 +100,7 @@
     nowPlaying.className = "cp-now-playing";
     const art = document.createElement("div");
     art.className = "cp-art";
-    art.textContent = "♪";
+    art.textContent = "No cover";
     const textCol = document.createElement("div");
     textCol.className = "cp-text";
     const trackName = document.createElement("div");
@@ -142,14 +142,13 @@
     }
 
     const prevBtn = iconButton("⏮", "Previous track");
-    const rewindBtn = iconButton("⏪", "Rewind to start");
     const playBtn = iconButton("▶", "Play", "cp-btn-play");
     const nextBtn = iconButton("⏭", "Next track");
-    const muteBtn = iconButton(prefs.muted ? "🔇" : "🔊", "Mute");
-    const loopBtn = iconButton("🔁", "Loop playlist");
+    const muteBtn = iconButton(prefs.muted ? "Muted" : "Sound", "Toggle sound");
+    const loopBtn = iconButton("Loop", "Loop playlist");
     loopBtn.classList.toggle("on", prefs.loop);
 
-    controlsRow.append(prevBtn, rewindBtn, playBtn, nextBtn, muteBtn, loopBtn);
+    controlsRow.append(prevBtn, playBtn, nextBtn, muteBtn, loopBtn);
     if (tracks.length < 2) {
       prevBtn.disabled = true;
       nextBtn.disabled = true;
@@ -200,7 +199,7 @@
         art.append(img);
       } else {
         art.replaceChildren();
-        art.textContent = "♪";
+        art.textContent = "No cover";
       }
     }
 
@@ -266,14 +265,21 @@
       }
     });
 
-    prevBtn.addEventListener("click", () => loadTrack(index - 1, true));
     nextBtn.addEventListener("click", () => loadTrack(index + 1, true));
-    rewindBtn.addEventListener("click", () => { audio.currentTime = 0; });
+    // Previous-track button: restart this track if more than 3 seconds in;
+    // otherwise move to the previous track.
+    prevBtn.addEventListener("click", () => {
+      if (audio.currentTime <= 3 && tracks.length > 1) {
+        loadTrack(index - 1, true);
+      } else {
+        audio.currentTime = 0;
+      }
+    });
 
     muteBtn.addEventListener("click", () => {
       audio.muted = !audio.muted;
       prefs.muted = audio.muted;
-      muteBtn.textContent = audio.muted ? "🔇" : "🔊";
+      muteBtn.textContent = audio.muted ? "Muted" : "Sound";
       savePrefs();
     });
 
@@ -295,7 +301,7 @@
       if (audio.volume > 0 && audio.muted) {
         audio.muted = false;
         prefs.muted = false;
-        muteBtn.textContent = "🔊";
+        muteBtn.textContent = "Sound";
       }
       savePrefs();
     });
